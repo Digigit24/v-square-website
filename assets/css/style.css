@@ -539,4 +539,10 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   .hero-top{background-image:linear-gradient(to right,var(--cream) calc(50% - 717px),rgba(250,240,228,0) calc(50% - 560px),rgba(250,240,228,0) calc(50% + 600px),var(--cream) calc(50% + 717px)),url("../img/hero-bg.jpg");background-size:100% calc(var(--u)*500),calc(var(--u)*1118) calc(var(--u)*500);background-position:center top,calc(50% - calc(var(--u)*23.5)) top}
   .calc-panel{border-radius:calc(var(--u)*15)}
 }
+/* ---------- click burst (words that fly out of every click) ---------- */
+.burst-layer{position:fixed;inset:0;z-index:9999;pointer-events:none;overflow:hidden}
+.burst-word{position:absolute;left:0;top:0;padding:5px 12px;border-radius:999px;background:#fffaf3;border:1px solid var(--gold-line);box-shadow:0 8px 18px rgba(58,33,11,.16);font:600 13px/1.2 var(--sans);color:var(--green);white-space:nowrap;will-change:transform,opacity}
+.burst-word.dark{background:var(--green);border-color:var(--green);color:var(--butter)}
+.burst-word.deva{font-family:var(--deva);font-weight:800;font-size:14px;padding-top:3px;padding-bottom:4px}
+.burst-ring{position:absolute;left:0;top:0;width:46px;height:46px;margin:-23px 0 0 -23px;border:2px solid var(--gold-line);border-radius:50%;will-change:transform,opacity}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}

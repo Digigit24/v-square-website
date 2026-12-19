@@ -1,4 +1,4 @@
-/* EMI वाचवा — site script: menu, calculators, callback form */
+/* EMI वाचवा — site script: menu, calculators, callback form, click burst */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -180,4 +180,80 @@
       fillAreas();
     });
   }
+
+  /* ---------- click burst: words fly out from every click ---------- */
+  (function () {
+    var motion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+    if (!document.body.animate) return;
+
+    var WORDS = ["Lower EMI", "Pay less", "वाचवा", "Top-up", "Balance transfer", "Lower rate",
+                 "Shorter tenure", "Better terms", "One EMI", "Save more"];
+    var INK = ["#1d4a27", "#8a6128", "#3a210b", "#17691d", "#d0281b"];
+    var layer = null, live = 0, last = 0;
+
+    function pick(n) {
+      var pool = WORDS.slice(), out = [];
+      while (out.length < n && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
+      return out;
+    }
+    function done(el) { el.remove(); live--; }
+
+    function burst(x, y) {
+      if (!layer) {
+        layer = document.createElement("div");
+        layer.className = "burst-layer";
+        layer.setAttribute("aria-hidden", "true");
+        document.body.appendChild(layer);
+      }
+      var small = window.innerWidth < 600;
+      var words = pick(small ? 4 : 5);
+      var start = Math.random() * Math.PI * 2;
+
+      var ring = document.createElement("span");
+      ring.className = "burst-ring";
+      ring.style.left = x + "px"; ring.style.top = y + "px";
+      layer.appendChild(ring); live++;
+      ring.animate(
+        [{ transform: "scale(.2)", opacity: 0.9 }, { transform: "scale(1.6)", opacity: 0 }],
+        { duration: 550, easing: "cubic-bezier(.2,.7,.3,1)" }
+      ).onfinish = function () { done(ring); };
+
+      words.forEach(function (w, i) {
+        var el = document.createElement("span");
+        el.className = "burst-word" + (i === 0 ? " dark" : "") + (/[\u0900-\u097F]/.test(w) ? " deva" : "");
+        el.textContent = w;
+        if (i) el.style.color = INK[Math.floor(Math.random() * INK.length)];
+        el.style.left = x + "px"; el.style.top = y + "px";
+        layer.appendChild(el); live++;
+
+        var a = start + (i / words.length) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
+        var d = (small ? 55 : 75) + Math.random() * (small ? 35 : 50);
+        var dx = Math.cos(a) * d, dy = Math.sin(a) * d;
+        var rot = (Math.random() - 0.5) * 24;
+        var c = "translate(-50%,-50%) ";
+        var at = function (k, g, s, r) {
+          return c + "translate(" + dx * k + "px," + (dy * k + g) + "px) scale(" + s + ") rotate(" + rot * r + "deg)";
+        };
+        el.animate([
+          { transform: at(0, 0, 0.35, 0), opacity: 0, easing: "cubic-bezier(.2,.8,.3,1)" },
+          { transform: at(0.78, 0, 1.06, 0.6), opacity: 1, offset: 0.3, easing: "ease-out" },
+          { transform: at(0.92, 6, 1, 0.85), opacity: 1, offset: 0.68, easing: "ease-in" },
+          { transform: at(1, 22, 0.9, 1), opacity: 0 }
+        ], {
+          duration: 1150 + Math.random() * 200,
+          delay: i * 18,
+          fill: "backwards"
+        }).onfinish = function () { done(el); };
+      });
+    }
+
+    document.addEventListener("click", function (e) {
+      if (motion && motion.matches) return;
+      if (e.detail === 0) return;                 // keyboard "clicks" have no pointer position
+      var now = Date.now();
+      if (now - last < 80 || live > 60) return;   // label + checkbox double clicks, rapid spam
+      last = now;
+      burst(e.clientX, e.clientY);
+    });
+  })();
 })();
