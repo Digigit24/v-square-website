@@ -181,21 +181,24 @@
     });
   }
 
-  /* ---------- click burst: words fly out from every click ---------- */
+  /* ---------- click burst: a small shower of cash notes from every click ---------- */
   (function () {
     var motion = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
     if (!document.body.animate) return;
 
-    var WORDS = ["Lower EMI", "Pay less", "वाचवा", "Top-up", "Balance transfer", "Lower rate",
-                 "Shorter tenure", "Better terms", "One EMI", "Save more"];
-    var INK = ["#1d4a27", "#8a6128", "#3a210b", "#17691d", "#d0281b"];
+    // one cash note, drawn small: light green note, dark rim, centre and corner dots
+    var NOTE = '<svg viewBox="0 0 60 32" aria-hidden="true">' +
+      '<rect x="1" y="1" width="58" height="30" rx="4" fill="#3f9b3f"/>' +
+      '<rect x="3.5" y="3.5" width="53" height="25" rx="2.5" fill="#86d06c"/>' +
+      '<rect x="7" y="7" width="46" height="18" rx="1.5" fill="none" stroke="#5db552" stroke-width="1.2"/>' +
+      '<circle cx="30" cy="16" r="6.2" fill="#3a933b"/>' +
+      '<circle cx="18.5" cy="16" r="2.4" fill="#4ea84a"/><circle cx="41.5" cy="16" r="2.4" fill="#4ea84a"/>' +
+      '<circle cx="7.5" cy="7.5" r="2.6" fill="#3a933b"/><circle cx="52.5" cy="7.5" r="2.6" fill="#3a933b"/>' +
+      '<circle cx="7.5" cy="24.5" r="2.6" fill="#3a933b"/><circle cx="52.5" cy="24.5" r="2.6" fill="#3a933b"/>' +
+      '<rect x="3.5" y="3.5" width="53" height="7" rx="2.5" fill="#fff" opacity=".18"/>' +
+      '</svg>';
     var layer = null, live = 0, last = 0;
-
-    function pick(n) {
-      var pool = WORDS.slice(), out = [];
-      while (out.length < n && pool.length) out.push(pool.splice(Math.floor(Math.random() * pool.length), 1)[0]);
-      return out;
-    }
+    var rnd = function (a, b) { return a + Math.random() * (b - a); };
     function done(el) { el.remove(); live--; }
 
     function burst(x, y) {
@@ -206,52 +209,49 @@
         document.body.appendChild(layer);
       }
       var small = window.innerWidth < 600;
-      var words = pick(small ? 4 : 5);
-      var start = Math.random() * Math.PI * 2;
+      var count = small ? 4 : 5;
 
-      var ring = document.createElement("span");
-      ring.className = "burst-ring";
-      ring.style.left = x + "px"; ring.style.top = y + "px";
-      layer.appendChild(ring); live++;
-      ring.animate(
-        [{ transform: "scale(.2)", opacity: 0.9 }, { transform: "scale(1.6)", opacity: 0 }],
-        { duration: 550, easing: "cubic-bezier(.2,.7,.3,1)" }
-      ).onfinish = function () { done(ring); };
-
-      words.forEach(function (w, i) {
+      for (var i = 0; i < count; i++) {
         var el = document.createElement("span");
-        el.className = "burst-word" + (i === 0 ? " dark" : "") + (/[\u0900-\u097F]/.test(w) ? " deva" : "");
-        el.textContent = w;
-        if (i) el.style.color = INK[Math.floor(Math.random() * INK.length)];
+        el.className = "cash";
+        el.innerHTML = NOTE;
         el.style.left = x + "px"; el.style.top = y + "px";
         layer.appendChild(el); live++;
 
-        var a = start + (i / words.length) * Math.PI * 2 + (Math.random() - 0.5) * 0.5;
-        var d = (small ? 55 : 75) + Math.random() * (small ? 35 : 50);
-        var dx = Math.cos(a) * d, dy = Math.sin(a) * d;
-        var rot = (Math.random() - 0.5) * 24;
-        var c = "translate(-50%,-50%) ";
-        var at = function (k, g, s, r) {
-          return c + "translate(" + dx * k + "px," + (dy * k + g) + "px) scale(" + s + ") rotate(" + rot * r + "deg)";
+        // fan the notes out upwards, then let them fall and flutter like a little money shower
+        var a = (-90 + (i - (count - 1) / 2) * (small ? 34 : 30) + rnd(-10, 10)) * Math.PI / 180;
+        var up = rnd(small ? 32 : 42, small ? 46 : 62) * -Math.sin(a);   // how high it pops
+        var drop = rnd(small ? 45 : 55, small ? 65 : 85);                // where it lands below the click
+        var u = 2 * up + 2 * Math.sqrt(up * up + up * drop), g = u + drop;
+        var sx = Math.cos(a) * rnd(small ? 50 : 70, small ? 75 : 105);
+        var spin = rnd(-110, 110), tilt = rnd(-35, 35);
+        // a gentle sway, so the notes stay face-on like real falling cash
+        var ax = rnd(22, 48), ay = rnd(18, 40), w = rnd(1.3, 2) * Math.PI * 2, ph = rnd(0, 6.28);
+        var frame = function (t) {
+          var px = sx * (2 * t - t * t), py = -u * t + g * t * t;
+          var s = t < 0.1 ? 0.3 + 7 * t : 1 - 0.08 * t;
+          var o = t < 0.1 ? t * 10 : t < 0.7 ? 1 : (1 - t) / 0.3;
+          return { transform: "translate(-50%,-50%) translate(" + px.toFixed(1) + "px," + py.toFixed(1) + "px) perspective(300px)" +
+            " rotate(" + (tilt + spin * t).toFixed(1) + "deg) rotateX(" + (ax * Math.sin(w * t + ph)).toFixed(1) + "deg)" +
+            " rotateY(" + (ay * Math.sin(w * 0.8 * t + ph + 1)).toFixed(1) + "deg) scale(" + s.toFixed(3) + ")",
+            opacity: +o.toFixed(3), offset: t };
         };
-        el.animate([
-          { transform: at(0, 0, 0.35, 0), opacity: 0, easing: "cubic-bezier(.2,.8,.3,1)" },
-          { transform: at(0.78, 0, 1.06, 0.6), opacity: 1, offset: 0.3, easing: "ease-out" },
-          { transform: at(0.92, 6, 1, 0.85), opacity: 1, offset: 0.68, easing: "ease-in" },
-          { transform: at(1, 22, 0.9, 1), opacity: 0 }
-        ], {
-          duration: 1150 + Math.random() * 200,
-          delay: i * 18,
+        var frames = [];
+        for (var f = 0; f <= 12; f++) frames.push(frame(f / 12));
+        el.animate(frames, {
+          duration: rnd(1150, 1350),
+          delay: i * 22,
+          easing: "linear",
           fill: "backwards"
-        }).onfinish = function () { done(el); };
-      });
+        }).onfinish = (function (n) { return function () { done(n); }; })(el);
+      }
     }
 
     document.addEventListener("click", function (e) {
       if (motion && motion.matches) return;
       if (e.detail === 0) return;                 // keyboard "clicks" have no pointer position
       var now = Date.now();
-      if (now - last < 80 || live > 60) return;   // label + checkbox double clicks, rapid spam
+      if (now - last < 80 || live > 50) return;   // label + checkbox double clicks, rapid spam
       last = now;
       burst(e.clientX, e.clientY);
     });
