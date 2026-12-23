@@ -1,4 +1,4 @@
-/* EMI वाचवा — site script: menu, calculators, callback form, click burst */
+/* EMI वाचवा — site script: menu, calculators, lead forms, click burst */
 (function () {
   "use strict";
   var $ = function (id) { return document.getElementById(id); };
@@ -105,79 +105,121 @@
     tcalc();
   }
 
-  /* ---------- check eligibility: callback form ---------- */
-  if ($("lead-form")) {
-    // Paste a form endpoint here (Google Apps Script, Formspree, CRM webhook…)
-    // to receive leads. While empty, the form validates and shows a demo message.
-    var LEAD_URL = "";
+  /* ---------- lead forms: check-eligibility callback + project finance enquiry ---------- */
+  // Paste a form endpoint here (Google Apps Script, Formspree, CRM webhook…)
+  // to receive leads. While empty, the forms validate and show a demo message.
+  var LEAD_URL = "";
 
-    var AREAS = {
-      "pune": ["Baner","Pashan","Kharadi","Koregaon Park","Viman Nagar","Vishrantwadi","Wagholi","Dhanori","Hadapsar","Kothrud","Aundh","Balewadi","Magarpatta","Kalyani Nagar","Yerwada","Undri","Kondhwa","Wanowrie","Shivajinagar","Sinhagad Road","Bavdhan","Mundhwa","Lohegaon"],
-      "pcmc": ["Wakad","Ravet","Kiwale","Pimpri","Chinchwad","Nigdi","Akurdi","Pimple Saudagar","Pimple Nilakh","Tathawade","Punawale","Thergaon","Moshi","Chikhali","Bhosari","Talawade","Hinjewadi"],
-      "mumbai": ["Andheri","Bandra","Borivali","Powai","Goregaon","Malad","Kandivali","Dadar","Worli","Chembur","Ghatkopar","Mulund","Juhu","Santacruz","Vile Parle","Kurla","Byculla","Lower Parel","Dahisar","Jogeshwari"],
-      "navi mumbai": ["Vashi","Nerul","Belapur CBD","Kharghar","Panvel","Airoli","Ghansoli","Kopar Khairane","Seawoods","Ulwe","Sanpada","Juinagar","Taloja","Dronagiri"],
-      "thane": ["Thane West","Ghodbunder Road","Majiwada","Kolshet","Manpada","Kalwa","Mumbra","Naupada","Wagle Estate","Vartak Nagar","Hiranandani Estate","Kasarvadavali","Balkum","Pokhran Road"]
-    };
-    var fillAreas = function () {
-      var list = AREAS[$("fcity").value.trim().toLowerCase()];
+  var AREAS = {
+    "pune": ["Baner","Pashan","Kharadi","Koregaon Park","Viman Nagar","Vishrantwadi","Wagholi","Dhanori","Hadapsar","Kothrud","Aundh","Balewadi","Magarpatta","Kalyani Nagar","Yerwada","Undri","Kondhwa","Wanowrie","Shivajinagar","Sinhagad Road","Bavdhan","Mundhwa","Lohegaon"],
+    "pcmc": ["Wakad","Ravet","Kiwale","Pimpri","Chinchwad","Nigdi","Akurdi","Pimple Saudagar","Pimple Nilakh","Tathawade","Punawale","Thergaon","Moshi","Chikhali","Bhosari","Talawade","Hinjewadi"],
+    "mumbai": ["Andheri","Bandra","Borivali","Powai","Goregaon","Malad","Kandivali","Dadar","Worli","Chembur","Ghatkopar","Mulund","Juhu","Santacruz","Vile Parle","Kurla","Byculla","Lower Parel","Dahisar","Jogeshwari"],
+    "navi mumbai": ["Vashi","Nerul","Belapur CBD","Kharghar","Panvel","Airoli","Ghansoli","Kopar Khairane","Seawoods","Ulwe","Sanpada","Juinagar","Taloja","Dronagiri"],
+    "thane": ["Thane West","Ghodbunder Road","Majiwada","Kolshet","Manpada","Kalwa","Mumbra","Naupada","Wagle Estate","Vartak Nagar","Hiranandani Estate","Kasarvadavali","Balkum","Pokhran Road"]
+  };
+  // suggest areas for the typed city (all areas when the city is unknown)
+  var areaPicker = function (cityId, listId) {
+    var city = $(cityId), dl = $(listId);
+    var fill = function () {
+      var list = AREAS[city.value.trim().toLowerCase()];
       if (!list) {
         list = [];
         Object.keys(AREAS).forEach(function (k) { AREAS[k].forEach(function (a) { if (list.indexOf(a) < 0) list.push(a); }); });
       }
-      var dl = $("loclist");
       dl.innerHTML = "";
       list.forEach(function (a) { var o = document.createElement("option"); o.value = a; dl.appendChild(o); });
     };
-    $("fcity").addEventListener("input", fillAreas);
-    $("fcity").addEventListener("change", fillAreas);
-    fillAreas();
+    city.addEventListener("input", fill);
+    city.addEventListener("change", fill);
+    fill();
+    return fill;
+  };
 
-    var sendLead = function (d) {
-      if (!LEAD_URL) return false;
-      try {
-        var name = "leadframe", fr = $(name);
-        if (!fr) { fr = document.createElement("iframe"); fr.name = name; fr.id = name; fr.title = ""; fr.hidden = true; document.body.appendChild(fr); }
-        var fm = document.createElement("form");
-        fm.method = "POST"; fm.action = LEAD_URL; fm.target = name; fm.hidden = true;
-        Object.keys(d).forEach(function (k) { var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = d[k]; fm.appendChild(i); });
-        document.body.appendChild(fm); fm.submit(); fm.remove();
-        return true;
-      } catch (e) { return false; }
-    };
+  var sendLead = function (d) {
+    if (!LEAD_URL) return false;
+    try {
+      var name = "leadframe", fr = $(name);
+      if (!fr) { fr = document.createElement("iframe"); fr.name = name; fr.id = name; fr.title = ""; fr.hidden = true; document.body.appendChild(fr); }
+      var fm = document.createElement("form");
+      fm.method = "POST"; fm.action = LEAD_URL; fm.target = name; fm.hidden = true;
+      Object.keys(d).forEach(function (k) { var i = document.createElement("input"); i.type = "hidden"; i.name = k; i.value = d[k]; fm.appendChild(i); });
+      document.body.appendChild(fm); fm.submit(); fm.remove();
+      return true;
+    } catch (e) { return false; }
+  };
 
-    $("lead-form").addEventListener("submit", function (e) {
+  // o: { form, name, phone, email, consent, ok (thanks box id), collect(), sent, demo, after() }
+  var leadForm = function (o) {
+    var form = $(o.form);
+    if (!form) return;
+    form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var f = e.target, ok = true;
+      var ok = true;
       var chk = function (id, test, msg) {
         var el = $(id), good = test(el.value.trim());
         $(id + "e").textContent = good ? "" : msg;
         el.setAttribute("aria-invalid", good ? "false" : "true");
         if (!good) ok = false;
       };
-      chk("fn", function (v) { return v.length >= 2; }, "Please enter your name.");
-      chk("fp", function (v) { return /^[6-9]\d{9}$/.test(v.replace(/[\s-]/g, "")); }, "Enter a valid 10-digit mobile number.");
-      chk("fe", function (v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }, "Enter a valid email or leave it blank.");
-      $("fce").textContent = $("fc").checked ? "" : "Please tick this so we can call you.";
-      if (!$("fc").checked) ok = false;
+      chk(o.name, function (v) { return v.length >= 2; }, "Please enter your name.");
+      chk(o.phone, function (v) { return /^[6-9]\d{9}$/.test(v.replace(/[\s-]/g, "")); }, "Enter a valid 10-digit mobile number.");
+      chk(o.email, function (v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }, "Enter a valid email or leave it blank.");
+      var agreed = $(o.consent).checked;
+      $(o.consent + "e").textContent = agreed ? "" : "Please tick this so we can call you.";
+      if (!agreed) ok = false;
       if (!ok) {
-        var bad = f.querySelector("[aria-invalid='true']");
-        (bad || $("fc")).focus();
-        $("ok").style.display = "none";
+        var bad = form.querySelector("[aria-invalid='true']");
+        (bad || $(o.consent)).focus();
+        $(o.ok).style.display = "none";
         return;
       }
-      var lead = {
-        name: $("fn").value.trim(), phone: "+91 " + $("fp").value.replace(/[\s-]/g, ""), email: $("fe").value.trim(),
-        city: $("fcity").value.trim(), location: $("floc").value.trim(), need: $("fi").value, amount: $("fa").value,
-        time: $("ft").value, lang: $("fl").value, consent: "Yes", page: location.href
-      };
+      var lead = o.collect();
+      lead.name = $(o.name).value.trim();
+      lead.phone = "+91 " + $(o.phone).value.replace(/[\s-]/g, "");
+      lead.email = $(o.email).value.trim();
+      lead.consent = "Yes";
+      lead.page = location.href;
       var sent = sendLead(lead);
-      $("okt").textContent = sent
-        ? " We have received your request and will call you back."
-        : " Your callback request is ready. This is a demo form, so nothing has been sent yet.";
-      $("okn").textContent = lead.name.split(" ")[0];
-      $("ok").style.display = "block";
-      f.reset();
-      fillAreas();
+      $(o.ok + "t").textContent = sent ? o.sent : o.demo;
+      $(o.ok + "n").textContent = lead.name.split(" ")[0];
+      $(o.ok).style.display = "block";
+      form.reset();
+      if (o.after) o.after();
+    });
+  };
+
+  if ($("lead-form")) {
+    var fillAreas = areaPicker("fcity", "loclist");
+    // arriving from a service card (?need=Business%20loan) preselects that need
+    var need = (location.search.match(/[?&]need=([^&]*)/) || [])[1];
+    if (need) {
+      need = decodeURIComponent(need.replace(/\+/g, " ")).toLowerCase();
+      Array.prototype.forEach.call($("fi").options, function (op) { if (op.text.toLowerCase() === need) op.defaultSelected = op.selected = true; });
+    }
+    leadForm({
+      form: "lead-form", name: "fn", phone: "fp", email: "fe", consent: "fc", ok: "ok",
+      collect: function () {
+        return { form: "Callback request", city: $("fcity").value.trim(), location: $("floc").value.trim(), need: $("fi").value,
+          amount: $("fa").value, time: $("ft").value, lang: $("fl").value };
+      },
+      sent: " We have received your request and will call you back.",
+      demo: " Your callback request is ready. This is a demo form, so nothing has been sent yet.",
+      after: fillAreas
+    });
+  }
+
+  if ($("project-form")) {
+    var fillProjectAreas = areaPicker("pcity", "ploclist");
+    leadForm({
+      form: "project-form", name: "pn", phone: "pp", email: "pe", consent: "pc", ok: "pok",
+      collect: function () {
+        return { form: "Project / construction finance enquiry", need: "Project / construction finance", company: $("pco").value.trim(),
+          city: $("pcity").value.trim(), location: $("ploc").value.trim(), project_type: $("ptype").value, project_stage: $("pstage").value,
+          amount: $("pamt").value, time: $("ptime").value, message: $("pmsg").value.trim() };
+      },
+      sent: " We have received your enquiry and will call you back.",
+      demo: " Your enquiry is ready. This is a demo form, so nothing has been sent yet.",
+      after: fillProjectAreas
     });
   }
 
