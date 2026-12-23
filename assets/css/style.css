@@ -237,6 +237,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .foot-brand .logo-emi{font-size:calc(var(--u)*28)}
 .foot-brand .logo-mr{font-size:calc(var(--u)*20.8)}
 .foot-brand p{font:400 calc(var(--u)*11.4)/1 var(--sans);color:#2c241b;margin-top:calc(var(--u)*12);white-space:nowrap}
+.foot-brand .why{display:block;width:max-content;margin:calc(var(--u)*-2) 0 calc(var(--u)*10);font:600 calc(var(--u)*12.5)/1 var(--sans);color:var(--green);text-decoration:none}
+.foot-brand .why:hover{text-decoration:underline;text-underline-offset:calc(var(--u)*3)}
 .foot-col{position:relative}
 .foot-col.links{padding-left:calc(var(--u)*59);border-left:1px solid #eadccb}
 .foot h3{font:600 calc(var(--u)*12.5)/1 var(--sans);color:#0e0904}
@@ -484,6 +486,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   .foot{grid-template-columns:1fr 1fr;height:auto;padding:0 20px;row-gap:28px}
   .foot-brand{grid-column:1/-1;padding-top:0}
   .foot-brand p{font-size:14px}
+  .foot-brand .why{font-size:16px}
   .foot-col.links,.foot-col.contact{border-left:0;padding-left:0;margin-top:0;height:auto}
   .foot-col.links>div,.foot-col.contact>div{margin-top:0}
   .foot-col.contact{grid-column:1/-1}
