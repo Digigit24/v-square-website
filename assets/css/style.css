@@ -27,7 +27,7 @@
   --cta-green:#365a41;
   --butter:#fce8c4;
   --logo-red:#d0281b;
-  --logo-green:#167a3a;
+  --logo-green:#127337;
   --step:#f2dcc1;
 
   --serif:"Source Serif 4","Georgia",serif;
@@ -79,7 +79,7 @@ h1,h2,h3,p{margin:0}
 /* ---------- logo ---------- */
 .logo{display:inline-flex;align-items:center;gap:calc(var(--u)*3);text-decoration:none;line-height:1}
 .logo-emi{font:850 calc(var(--u)*26)/1 var(--sans);color:var(--logo-red);letter-spacing:-.035em;font-variation-settings:"wdth" 100}
-.logo-mr{font:800 calc(var(--u)*22.5)/1 var(--deva);color:#fff;background:var(--logo-green);border-radius:calc(var(--u)*4);padding:calc(var(--u)*1) calc(var(--u)*5) calc(var(--u)*3.5);letter-spacing:0}
+.logo-mr{font:800 calc(var(--u)*21.3)/1 var(--deva);color:#fff;background:var(--logo-green);border-radius:calc(var(--u)*4);padding:.23em .26em .04em;letter-spacing:0}
 
 /* =========================================================
    HEADER
@@ -234,7 +234,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .foot{display:grid;grid-template-columns:calc(var(--u)*191) calc(var(--u)*258) calc(var(--u)*186) 1fr;padding-left:calc(var(--u)*86)}
 .foot-brand{padding-top:calc(var(--u)*2)}
 .foot-brand .logo-emi{font-size:calc(var(--u)*28)}
-.foot-brand .logo-mr{font-size:calc(var(--u)*22)}
+.foot-brand .logo-mr{font-size:calc(var(--u)*20.8)}
 .foot-brand p{font:400 calc(var(--u)*11.4)/1 var(--sans);color:#2c241b;margin-top:calc(var(--u)*12);white-space:nowrap}
 .foot-col{position:relative}
 .foot-col.links{padding-left:calc(var(--u)*59);border-left:1px solid #eadccb}
