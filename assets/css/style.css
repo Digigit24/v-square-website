@@ -492,6 +492,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   .foot-col.contact{grid-column:1/-1}
   .foot h3{font-size:16px}
   .foot li{font-size:15px;line-height:1.9}
+  .foot ul:not(.contact-list) li{line-height:1.35;padding:4.5px 0}
   .contact-list li{font-size:15px;margin-top:14px}
   .contact-list .ico{width:18px;height:18px}
 
