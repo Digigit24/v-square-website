@@ -215,6 +215,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .story .g small{font-size:calc(var(--u)*13.6);font-weight:600}
 .story .g .n{font-size:calc(var(--u)*16.4)}
 .story .t{display:block;font:400 calc(var(--u)*11.6)/calc(var(--u)*17) var(--sans);color:#3e3a33;margin-top:calc(var(--u)*18)}
+.story .q{margin:calc(var(--u)*16) 0 0;font:400 calc(var(--u)*11)/calc(var(--u)*16.5) var(--sans);color:#4a4239}
+.story .q::before{content:"";display:block;height:1px;margin:0 0 calc(var(--u)*12);background:#efe2d0}
 
 /* =========================================================
    CTA BANNER
@@ -237,8 +239,21 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .foot-brand .logo-emi{font-size:calc(var(--u)*28)}
 .foot-brand .logo-mr{font-size:calc(var(--u)*20.8)}
 .foot-brand p{font:400 calc(var(--u)*11.4)/1 var(--sans);color:#2c241b;margin-top:calc(var(--u)*12);white-space:nowrap}
-.foot-brand .why{display:block;width:max-content;margin:calc(var(--u)*-2) 0 calc(var(--u)*10);font:600 calc(var(--u)*12.5)/1 var(--sans);color:var(--green);text-decoration:none}
+.foot-brand .why{display:block;width:max-content;margin:calc(var(--u)*-2) 0 calc(var(--u)*10);font:750 calc(var(--u)*12.5)/1 var(--sans);color:var(--green);text-decoration:none}
 .foot-brand .why:hover{text-decoration:underline;text-underline-offset:calc(var(--u)*3)}
+.foot-brand .qr{display:flex;align-items:center;gap:calc(var(--u)*11);margin-top:calc(var(--u)*16);padding:0;background:none;border:0;cursor:pointer;text-align:left}
+.foot-brand .qr img{width:calc(var(--u)*66);height:calc(var(--u)*66);padding:calc(var(--u)*3);background:#fffcf8;border:1px solid var(--gold-line);border-radius:calc(var(--u)*6)}
+.foot-brand .qr span{width:calc(var(--u)*92);font:500 calc(var(--u)*11)/1.4 var(--sans);color:#4c4a45}
+.foot-brand .qr:hover span{color:var(--green)}
+.foot-brand .qr:focus-visible{outline:2px solid var(--green);outline-offset:calc(var(--u)*3);border-radius:calc(var(--u)*6)}
+.enquiry{width:calc(var(--u)*380);max-width:calc(100vw - 32px);padding:calc(var(--u)*30) calc(var(--u)*30) calc(var(--u)*28);background:var(--cream);color:var(--brown);border:1px solid var(--card-line);border-radius:calc(var(--u)*12);box-shadow:0 calc(var(--u)*20) calc(var(--u)*50) rgba(58,33,11,.25)}
+.enquiry::backdrop{background:rgba(42,24,8,.45)}
+.enquiry h2{margin:0;font:600 calc(var(--u)*24)/1.1 var(--serif);color:var(--brown);letter-spacing:-.02em}
+.enq-lede{margin:calc(var(--u)*6) 0 0;font:400 calc(var(--u)*12)/1.5 var(--sans);color:#4e4b45}
+.enquiry .form{gap:calc(var(--u)*14);margin-top:calc(var(--u)*18)}
+.enq-close{position:absolute;right:calc(var(--u)*12);top:calc(var(--u)*12);display:grid;place-items:center;width:calc(var(--u)*30);height:calc(var(--u)*30);padding:0;background:none;border:0;border-radius:50%;color:var(--brown);cursor:pointer}
+.enq-close:hover{background:var(--step)}
+.enq-close .ico{width:calc(var(--u)*16);height:calc(var(--u)*16);stroke-width:2}
 .foot-col{position:relative}
 .foot-col.links{padding-left:calc(var(--u)*59);border-left:1px solid #eadccb}
 .foot h3{font:600 calc(var(--u)*12.5)/1 var(--sans);color:#0e0904}
@@ -472,6 +487,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   .story .k{font-size:13px}
   .story .v,.story .g{font-size:20px}
   .story .t{font-size:14px;line-height:1.45}
+  .story .q{font-size:14px;line-height:1.5}
 
   /* cta */
   .cta-sec{padding:20px 12px}
@@ -487,6 +503,14 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   .foot-brand{grid-column:1/-1;padding-top:0}
   .foot-brand p{font-size:14px}
   .foot-brand .why{font-size:16px}
+  .foot-brand .qr{gap:14px;margin-top:18px}
+  .foot-brand .qr img{width:84px;height:84px;padding:4px}
+  .foot-brand .qr span{width:auto;max-width:180px;font-size:14px}
+  .enquiry{padding:26px 20px 22px}
+  .enquiry h2{font-size:26px}
+  .enq-lede{font-size:15px}
+  .enq-close{width:40px;height:40px;right:8px;top:8px}
+  .enq-close .ico{width:20px;height:20px}
   .foot-col.links,.foot-col.contact{border-left:0;padding-left:0;margin-top:0;height:auto}
   .foot-col.links>div,.foot-col.contact>div{margin-top:0}
   .foot-col.contact{grid-column:1/-1}

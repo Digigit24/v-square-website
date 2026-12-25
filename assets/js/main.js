@@ -164,9 +164,11 @@
       chk(o.name, function (v) { return v.length >= 2; }, "Please enter your name.");
       chk(o.phone, function (v) { return /^[6-9]\d{9}$/.test(v.replace(/[\s-]/g, "")); }, "Enter a valid 10-digit mobile number.");
       chk(o.email, function (v) { return !v || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }, "Enter a valid email or leave it blank.");
-      var agreed = $(o.consent).checked;
-      $(o.consent + "e").textContent = agreed ? "" : "Please tick this so we can call you.";
-      if (!agreed) ok = false;
+      if (o.consent) {
+        var agreed = $(o.consent).checked;
+        $(o.consent + "e").textContent = agreed ? "" : "Please tick this so we can call you.";
+        if (!agreed) ok = false;
+      }
       if (!ok) {
         var bad = form.querySelector("[aria-invalid='true']");
         (bad || $(o.consent)).focus();
@@ -177,7 +179,7 @@
       lead.name = $(o.name).value.trim();
       lead.phone = "+91 " + $(o.phone).value.replace(/[\s-]/g, "");
       lead.email = $(o.email).value.trim();
-      lead.consent = "Yes";
+      if (o.consent) lead.consent = "Yes";
       lead.page = location.href;
       var sent = sendLead(lead);
       $(o.ok + "t").textContent = sent ? o.sent : o.demo;
@@ -220,6 +222,30 @@
       sent: " We have received your enquiry and will call you back.",
       demo: " Your enquiry is ready. This is a demo form, so nothing has been sent yet.",
       after: fillProjectAreas
+    });
+  }
+
+  // quick enquiry: the footer QR opens it, and the QR's link (#enquiry) opens it on arrival
+  var dlg = $("enquiry");
+  if (dlg && dlg.showModal) {
+    var openEnquiry = function () {
+      if (!dlg.open) dlg.showModal();
+      $("qn").focus();
+    };
+    Array.prototype.forEach.call(document.querySelectorAll("[data-enquiry]"), function (b) { b.addEventListener("click", openEnquiry); });
+    dlg.querySelector("[data-close]").addEventListener("click", function () { dlg.close(); });
+    dlg.addEventListener("click", function (e) { if (e.target === dlg) dlg.close(); });
+    dlg.addEventListener("close", function () {
+      $("qok").style.display = "none";
+      if (location.hash === "#enquiry") history.replaceState(null, "", location.pathname + location.search);
+    });
+    if (location.hash === "#enquiry") openEnquiry();
+    window.addEventListener("hashchange", function () { if (location.hash === "#enquiry") openEnquiry(); });
+    leadForm({
+      form: "quick-form", name: "qn", phone: "qp", email: "qe", ok: "qok",
+      collect: function () { return { form: "Quick enquiry (footer QR)", need: $("qs").value }; },
+      sent: " We have received your enquiry and will call you back.",
+      demo: " Your enquiry is ready. This is a demo form, so nothing has been sent yet."
     });
   }
 
